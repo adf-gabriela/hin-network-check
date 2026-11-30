@@ -355,7 +355,7 @@ check_outbound() {
     pass outbound "DNS resolver configured" "$(echo $ns_list | tr '\n' ' ')"
     while IFS= read -r ns; do
       [ -z "$ns" ] && continue
-      if [ -n "$(dig_short A app.hin.ch "$ns" | head -1)"; then
+      if [ -n "$(dig_short A app.hin.ch "$ns" | head -1)" ]; then
         pass outbound "DNS query via $ns (53 udp/tcp)" "resolves app.hin.ch"
         ok_any=1
       elif [ -n "$(dig_short A app.hin.ch | head -1)" ]; then
